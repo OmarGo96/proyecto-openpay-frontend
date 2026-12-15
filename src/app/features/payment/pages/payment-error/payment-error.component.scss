@@ -1,0 +1,157 @@
+.error-page {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #0B1320 0%, #132034 55%, #22364F 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.error-container {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  border-top: 4px solid #ef4444;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.error-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.error-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+
+  i {
+    font-size: 2.5rem;
+    color: white;
+  }
+}
+
+.error-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #991b1b;
+  margin-bottom: 0.5rem;
+}
+
+.error-subtitle {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.error-info {
+  width: 100%;
+  background: #fef3f2;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.error-reasons {
+  margin: 0.75rem 0 0 1.25rem;
+  padding: 0;
+
+  li {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 0.375rem;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.retry-button,
+.back-button {
+  ::ng-deep .p-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.help-text {
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+  width: 100%;
+}
+
+// Legal Footer
+.legal-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.legal-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.legal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  background: transparent;
+
+  i {
+    font-size: 0.875rem;
+    color: #132034;
+    transition: all 0.2s ease;
+  }
+
+  &:hover {
+    background: #f8fafc;
+    color: #132034;
+    text-decoration: underline;
+
+    i {
+      color: #F18313;
+    }
+  }
+
+  &:focus {
+    outline: 2px solid #132034;
+    outline-offset: 2px;
+  }
+}
+
+.legal-separator {
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  font-weight: 300;
+}

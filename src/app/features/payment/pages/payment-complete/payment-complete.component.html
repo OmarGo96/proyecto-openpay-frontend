@@ -1,0 +1,45 @@
+<div class="complete-page">
+  <div class="complete-container">
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-state">
+      <p-progressSpinner strokeWidth="4" />
+      <h2 class="mt-4 text-xl font-semibold text-gray-800">Verificando tu pago</h2>
+      <p class="mt-2 text-gray-600">Por favor espera mientras confirmamos tu transacción...</p>
+      <p class="mt-4 text-sm text-gray-400">No cierres esta ventana</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="!loading && error" class="error-state">
+      <i class="pi pi-exclamation-triangle text-5xl text-amber-500 mb-4"></i>
+      <h2 class="text-xl font-semibold text-gray-800 mb-2">Verificación pendiente</h2>
+      <p class="text-gray-600 mb-4">{{ error }}</p>
+      <p-button
+        label="Reintentar"
+        icon="pi pi-refresh"
+        (onClick)="retry()"
+        severity="secondary"
+      />
+    </div>
+
+    <!-- Legal Footer -->
+    <div class="legal-footer text-center mt-8">
+      <div class="legal-links">
+        <a href="https://gusacapital.com/politica-privacidad/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="legal-link">
+          <i class="pi pi-shield"></i>
+          <span>Aviso de privacidad</span>
+        </a>
+        <span class="legal-separator">|</span>
+        <a href="https://gusacapital.com/terminos-condiciones/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="legal-link">
+          <i class="pi pi-file-edit"></i>
+          <span>Términos y condiciones</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

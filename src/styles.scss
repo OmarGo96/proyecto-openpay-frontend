@@ -1,0 +1,23 @@
+@import "primeicons/primeicons.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PrimeNG Custom CSS */
+
+label {
+    @apply text-slate-600 font-medium text-sm;
+}
+
+.p-password, .p-inputtext {
+    @apply w-full;
+}
+
+.p-popover-content {
+    padding: 0 !important;
+}
+
+.p-fileupload-basic {
+    justify-content: start !important;
+}

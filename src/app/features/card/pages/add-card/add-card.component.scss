@@ -1,0 +1,252 @@
+.add-card-page {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #0B1320 0%, #132034 55%, #22364F 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-card {
+  background: white;
+  border-radius: 12px;
+  padding: 3rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  max-width: 400px;
+}
+
+.add-card-container {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  border-top: 4px solid #F18313;
+}
+
+.add-card-header {
+  background: #132034;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.expires-badge {
+  font-size: 0.75rem;
+  color: #132034;
+  background: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.add-card-content {
+  padding: 1.5rem;
+}
+
+.request-summary {
+  text-align: center;
+  padding-bottom: 0.5rem;
+}
+
+.brand-logo {
+  height: 60px;
+  width: auto;
+  display: block;
+}
+
+.secure-label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.secure-label .pi {
+  color: #F18313;
+}
+
+.card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.field-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.cvv-field {
+  width: 100px;
+}
+
+.card-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.card-number-input {
+  padding-right: 70px !important;
+}
+
+.card-type-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.card-brand {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #132034;
+  background: #FDF0E0;
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+}
+
+.expiry-inputs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.expiry-input {
+  width: 60px;
+  text-align: center;
+}
+
+.expiry-separator {
+  color: #9ca3af;
+  font-size: 1.25rem;
+}
+
+.cvv-input {
+  width: 100%;
+  text-align: center;
+}
+
+.uppercase-input {
+  text-transform: uppercase;
+}
+
+.error-message {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+  width: 100%;
+
+  ::ng-deep .p-message-text {
+    text-align: center;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.cancel-button {
+  flex: 1;
+  padding: 0.875rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  background-color: white;
+  border: 1px solid #d1d5db;
+  color: #374151;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: #f9fafb;
+    border-color: #9ca3af;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.save-button {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background-color: #132034;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: #0B1320;
+  }
+
+  &:disabled {
+    background-color: #9AA5B5;
+    cursor: not-allowed;
+  }
+}
+
+.secure-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 1.5rem;
+  margin-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+// Responsive
+@media (max-width: 480px) {
+  .add-card-page {
+    padding: 0;
+    align-items: flex-start;
+  }
+
+  .add-card-container {
+    min-height: 100vh;
+    border-radius: 0;
+  }
+}

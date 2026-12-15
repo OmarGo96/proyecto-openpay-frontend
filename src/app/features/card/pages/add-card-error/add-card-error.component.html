@@ -1,0 +1,58 @@
+<div class="error-page">
+  <div class="error-container">
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-state">
+      <p-progressSpinner strokeWidth="4" />
+    </div>
+
+    <!-- Error Content -->
+    <div *ngIf="!loading" class="error-content">
+      <div class="error-icon">
+        <i class="pi pi-times"></i>
+      </div>
+
+      <h1 class="error-title">No se pudo guardar</h1>
+      <p class="error-subtitle">{{ errorMessage }}</p>
+
+      <div class="error-info">
+        <p class="text-sm text-gray-600">
+          Esto puede deberse a:
+        </p>
+        <ul class="error-reasons">
+          <li>Tarjeta no válida o expirada</li>
+          <li>Datos de tarjeta incorrectos</li>
+          <li>La tarjeta no es aceptada</li>
+          <li>Error de conexión</li>
+        </ul>
+      </div>
+
+      <div class="action-buttons">
+        <p-button
+          *ngIf="canRetry"
+          label="Intentar de nuevo"
+          icon="pi pi-refresh"
+          (onClick)="retry()"
+          severity="primary"
+          class="retry-button"
+        />
+
+        <p-button
+          *ngIf="cancelUrl"
+          label="Volver al sitio"
+          icon="pi pi-arrow-left"
+          (onClick)="goBack()"
+          severity="secondary"
+          [outlined]="true"
+          class="back-button"
+        />
+      </div>
+
+      <div class="help-text">
+        <p class="text-sm text-gray-500">
+          <i class="pi pi-info-circle mr-1"></i>
+          Si el problema persiste, contacta a soporte
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

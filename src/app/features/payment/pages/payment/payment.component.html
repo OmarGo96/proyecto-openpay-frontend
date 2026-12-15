@@ -1,0 +1,219 @@
+<div class="payment-page">
+    <!-- Loading State -->
+    <div *ngIf="loadingPayment" class="loading-container">
+        <p-progressSpinner strokeWidth="4" [style]="{ width: '64px', height: '64px' }" />
+        <p class="mt-4 text-white font-medium">Cargando información del pago...</p>
+    </div>
+
+    <!-- Error State (sin info de pago) -->
+    <div *ngIf="!loadingPayment && error && !paymentInfo" class="error-container">
+        <div class="error-card">
+            <i class="pi pi-exclamation-triangle text-brand-orange mb-4" style="font-size: 5rem;"></i>
+            <h2 class="text-xl font-semibold text-gray-800 mb-2">No se pudo cargar el pago</h2>
+            <p class="text-gray-600">{{ error }}</p>
+        </div>
+    </div>
+
+    <!-- Payment Form -->
+    <div *ngIf="!loadingPayment && paymentInfo" class="payment-container">
+        <!-- Header con logo -->
+        <div class="payment-header">
+            <img src="grips/logo-orange.png" alt="Grip's" class="brand-logo" />
+            <div class="flex flex-col items-end gap-1">
+                <span class="secure-label"><i class="pi pi-lock"></i>Pago Seguro</span>
+                <div *ngIf="expiresIn && expiresIn !== 'Expirado'" class="expires-badge">
+                    <i class="pi pi-clock mr-1"></i>
+                    {{ expiresIn }}
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-content">
+            <!-- Resumen del pago -->
+            <div class="payment-summary">
+                <h1 class="text-lg font-medium text-gray-800 mb-2">{{ paymentInfo.description }}</h1>
+                <div class="amount-display">
+                    {{ formatAmount() }} <span class="currency-label">{{ paymentInfo.currency }}</span>
+                </div>
+
+                @if (paymentInfo.customer) {
+                <p class="text-sm text-gray-500 mt-2 text-center">
+                    {{ paymentInfo.customer.name }} {{ paymentInfo.customer.last_name }}
+                </p>
+                <p class="text-sm text-gray-400 text-center">
+                    {{ paymentInfo.customer.email }}
+                </p>
+                }
+            </div>
+
+            <p-divider />
+
+            <!-- Formulario de tarjeta -->
+            <form id="payment-form" (ngSubmit)="processPayment()" class="card-form">
+                <input type="hidden" id="device_session_id" name="device_session_id">
+
+                <!-- Banner error fatal (orden ya usada) -->
+                <div *ngIf="fatalError" class="fatal-error-banner">
+                    <i class="pi pi-exclamation-circle" style="font-size: 1.5rem; flex-shrink: 0;"></i>
+                    <div>
+                        <p class="font-semibold text-sm"><i class="pi pi-exclamation-circle"
+                                style="font-size: 0.875rem;"></i> Orden no disponible</p>
+                        <p class="text-sm">{{ error }}</p>
+                    </div>
+                </div>
+
+                <!-- Nombre del titular -->
+                <div class="form-field">
+                    <label for="holderName" class="field-label">Nombre del titular</label>
+                    <input pInputText id="holderName" [(ngModel)]="cardForm.holderName" name="holderName"
+                        placeholder="Como aparece en la tarjeta" class="w-full uppercase-input"
+                        [disabled]="loading || fatalError" autocomplete="cc-name" />
+                </div>
+
+                <!-- Número de tarjeta -->
+                <div class="form-field">
+                    <label for="cardNumber" class="field-label">Número de tarjeta</label>
+                    <div class="card-input-wrapper">
+                        <input pInputText id="cardNumber" [ngModel]="cardForm.cardNumber"
+                            (input)="formatCardNumber($event)" name="cardNumber" placeholder="1234 5678 9012 3456"
+                            maxlength="19" class="w-full card-number-input" [disabled]="loading || fatalError"
+                            autocomplete="cc-number" inputmode="numeric" />
+                        <div class="card-type-icon" *ngIf="cardType">
+                            <span class="card-brand">{{ cardType | uppercase }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expiración y CVV -->
+                <div class="form-row">
+                    <div class="form-field flex-1">
+                        <label class="field-label">Fecha de expiración</label>
+                        <div class="expiry-inputs">
+                            <input pInputText [ngModel]="cardForm.expirationMonth"
+                                (input)="formatExpirationMonth($event)" name="expirationMonth" placeholder="MM"
+                                maxlength="2" class="expiry-input" [disabled]="loading || fatalError"
+                                autocomplete="cc-exp-month" inputmode="numeric" />
+                            <span class="expiry-separator">/</span>
+                            <input pInputText [ngModel]="cardForm.expirationYear" (input)="formatExpirationYear($event)"
+                                name="expirationYear" placeholder="AA" maxlength="2" class="expiry-input"
+                                [disabled]="loading || fatalError" autocomplete="cc-exp-year" inputmode="numeric" />
+                        </div>
+                    </div>
+
+                    <div class="form-field cvv-field">
+                        <label for="cvv" class="field-label">CVV</label>
+                        <input pInputText type="password" id="cvv" [(ngModel)]="cardForm.cvv" name="cvv"
+                            placeholder="123" maxlength="4" class="cvv-input" [disabled]="loading || fatalError"
+                            autocomplete="cc-csc" inputmode="numeric" />
+                    </div>
+                </div>
+
+                <!-- Error message (errores normales de tarjeta) -->
+                <div *ngIf="error && !fatalError" class="card-error-message">
+                    <i class="pi pi-times-circle" style="font-size: 1.1rem; flex-shrink: 0;"></i>
+                    <span>{{ error }}</span>
+                </div>
+
+                <!-- Botón de pago -->
+                <button type="submit" [disabled]="loading || fatalError || !isFormValid()" class="pay-button w-full">
+                    <i *ngIf="loading" class="pi pi-spinner pi-spin mr-2"></i>
+                    <i *ngIf="!loading" class="pi pi-lock mr-2"></i>
+                    {{ loading ? 'Procesando...' : 'Pagar' }}
+                </button>
+
+                <!-- Botón cancelar -->
+                <button *ngIf="paymentInfo.cancel_url" type="button" [disabled]="loading" (click)="cancel()"
+                    class="cancel-button w-full">
+                    Volver al sitio
+                </button>
+            </form>
+
+            <!-- Footer seguridad -->
+            <div class="security-footer">
+                <div class="security-item">
+                    <i class="pi pi-shield"></i>
+                    <span>Conexión segura SSL</span>
+                </div>
+                <div class="security-item">
+                    <i class="pi pi-lock"></i>
+                    <span>Datos encriptados</span>
+                </div>
+            </div>
+            <div class="powered-by text-center">
+                <img src="openpay.png" alt="Openpay" class="openpay-logo" />
+            </div>
+
+            <!-- Contact Information - Compact with Dropdown -->
+            <div class="contact-info-compact text-center mt-2">
+                <div class="contact-toggle" tabindex="0" role="button"
+                     aria-label="Mostrar medios de contacto"
+                     aria-expanded="false"
+                     (mouseenter)="onContactHover()"
+                     (mouseleave)="onContactLeave()"
+                     (focus)="onContactFocus()"
+                     (blur)="onContactBlur()">
+                    <button type="button" class="contact-trigger" tabindex="-1" aria-hidden="true">
+                        <i class="pi pi-info-circle"></i>
+                        <span>Medios de contacto</span>
+                        <i class="pi pi-angle-up dropdown-arrow"></i>
+                    </button>
+                    <div class="contact-dropdown" role="menu" aria-label="Información de contacto">
+                        <div class="contact-dropdown-header">
+                            <i class="pi pi-comments"></i>
+                            <span>¿Necesitas ayuda?</span>
+                        </div>
+                        <div class="contact-items">
+                            <a href="tel:018008392018" class="contact-item" role="menuitem">
+                                <div class="contact-icon-wrapper">
+                                    <i class="pi pi-phone"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <span class="contact-label">Lada gratis en México</span>
+                                    <span class="contact-value">55 8898 5867</span>
+                                </div>
+                            </a>
+                            <a href="mailto:info@gusacapital.com" class="contact-item" role="menuitem">
+                                <div class="contact-icon-wrapper">
+                                    <i class="pi pi-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <span class="contact-label">Correo electrónico</span>
+                                    <span class="contact-value">contacto&#64;grips.com.mx</span>
+                                </div>
+                            </a>
+                            <div class="contact-item address-item" role="menuitem">
+                                <div class="contact-icon-wrapper">
+                                    <i class="pi pi-map-marker"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <span class="contact-label">Dirección</span>
+                                    <span class="contact-value">Av. 115 Nte., Misión del Carmen, 77714 Playa del Carmen, Q.Roo.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legal Footer - Unified -->
+            <div class="legal-footer text-center mt-2">
+                <div class="legal-links">
+                    <a href="https://grips.com.mx/aviso-de-privacidad"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="legal-link">
+                        <i class="pi pi-shield"></i>
+                        <span>Aviso de privacidad</span>
+                    </a>
+                    <span class="legal-separator">|</span>
+                    <a href="https://grips.com.mx/terminos-y-condiciones"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="legal-link">
+                        <i class="pi pi-file-edit"></i>
+                        <span>Términos y condiciones</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>

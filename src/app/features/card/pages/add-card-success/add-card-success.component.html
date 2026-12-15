@@ -1,0 +1,32 @@
+<div class="success-page">
+  <div class="success-container">
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-state">
+      <p-progressSpinner strokeWidth="4" />
+    </div>
+
+    <!-- Success Content -->
+    <div *ngIf="!loading" class="success-content">
+      <div class="success-icon">
+        <i class="pi pi-check"></i>
+      </div>
+
+      <h1 class="success-title">¡Tarjeta guardada!</h1>
+      <p class="success-subtitle">Tu tarjeta ha sido registrada exitosamente</p>
+
+      <div class="info-box">
+        <i class="pi pi-info-circle text-brand-orange mr-2"></i>
+        <span class="text-sm text-gray-600">
+          Ahora puedes realizar pagos de forma más rápida
+        </span>
+      </div>
+
+      <div class="help-text">
+        <p class="text-sm text-gray-500">
+          <i class="pi pi-shield mr-1"></i>
+          Tu información está protegida
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

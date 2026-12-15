@@ -1,0 +1,176 @@
+<div class="add-card-page">
+  <!-- Loading State -->
+  <div *ngIf="loadingInfo" class="loading-container">
+    <p-progressSpinner strokeWidth="4" />
+    <p class="mt-4 text-gray-600">Cargando información...</p>
+  </div>
+
+  <!-- Error State (sin info) -->
+  <div *ngIf="!loadingInfo && error && !cardRequestInfo" class="error-container">
+    <div class="error-card">
+      <i class="pi pi-exclamation-triangle text-5xl text-red-500 mb-4"></i>
+      <h2 class="text-xl font-semibold text-gray-800 mb-2">No se pudo cargar la solicitud</h2>
+      <p class="text-gray-600">{{ error }}</p>
+    </div>
+  </div>
+
+  <!-- Card Form -->
+  <div *ngIf="!loadingInfo && cardRequestInfo" class="add-card-container">
+    <!-- Header -->
+    <div class="add-card-header">
+      <img src="grips/logo-orange.png" alt="Grip's" class="brand-logo" />
+      <div class="flex flex-col items-end gap-1">
+        <span class="secure-label"><i class="pi pi-credit-card"></i>Tokenizar Tarjeta</span>
+        <div *ngIf="expiresIn && expiresIn !== 'Expirado'" class="expires-badge">
+          <i class="pi pi-clock mr-1"></i>
+          {{ expiresIn }}
+        </div>
+      </div>
+    </div>
+
+    <div class="add-card-content">
+      <!-- Resumen -->
+      <div class="request-summary">
+        <h1 class="text-lg font-medium text-gray-800 mb-2">Guardar nueva tarjeta</h1>
+        @if (cardRequestInfo.customer) {
+          <p class="text-sm text-gray-500 text-center">
+            {{ cardRequestInfo.customer.name }} {{ cardRequestInfo.customer.last_name }}
+          </p>
+          <p class="text-sm text-gray-400 text-center">
+            {{ cardRequestInfo.customer.email }}
+          </p>
+        }
+      </div>
+
+      <p-divider />
+
+      <!-- Formulario de tarjeta -->
+      <form id="add-card-form" (ngSubmit)="processCard()" class="card-form">
+        <input type="hidden" id="device_session_id" name="device_session_id">
+
+        <!-- Nombre del titular -->
+        <div class="form-field">
+          <label for="holderName" class="field-label">Nombre del titular</label>
+          <input
+            pInputText
+            id="holderName"
+            [(ngModel)]="cardForm.holderName"
+            name="holderName"
+            placeholder="Como aparece en la tarjeta"
+            class="w-full uppercase-input"
+            [disabled]="loading"
+            autocomplete="cc-name"
+          />
+        </div>
+
+        <!-- Número de tarjeta -->
+        <div class="form-field">
+          <label for="cardNumber" class="field-label">Número de tarjeta</label>
+          <div class="card-input-wrapper">
+            <input
+              pInputText
+              id="cardNumber"
+              [ngModel]="cardForm.cardNumber"
+              (input)="formatCardNumber($event)"
+              name="cardNumber"
+              placeholder="1234 5678 9012 3456"
+              maxlength="19"
+              class="w-full card-number-input"
+              [disabled]="loading"
+              autocomplete="cc-number"
+              inputmode="numeric"
+            />
+            <div class="card-type-icon" *ngIf="cardType">
+              <span class="card-brand">{{ cardType | uppercase }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expiración y CVV -->
+        <div class="form-row">
+          <div class="form-field flex-1">
+            <label class="field-label">Fecha de expiración</label>
+            <div class="expiry-inputs">
+              <input
+                pInputText
+                [ngModel]="cardForm.expirationMonth"
+                (input)="formatExpirationMonth($event)"
+                name="expirationMonth"
+                placeholder="MM"
+                maxlength="2"
+                class="expiry-input"
+                [disabled]="loading"
+                autocomplete="cc-exp-month"
+                inputmode="numeric"
+              />
+              <span class="expiry-separator">/</span>
+              <input
+                pInputText
+                [ngModel]="cardForm.expirationYear"
+                (input)="formatExpirationYear($event)"
+                name="expirationYear"
+                placeholder="AA"
+                maxlength="2"
+                class="expiry-input"
+                [disabled]="loading"
+                autocomplete="cc-exp-year"
+                inputmode="numeric"
+              />
+            </div>
+          </div>
+          <div class="form-field cvv-field">
+            <label for="cvv" class="field-label">CVV</label>
+            <input
+              pInputText
+              type="password"
+              id="cvv"
+              [(ngModel)]="cardForm.cvv"
+              name="cvv"
+              placeholder="123"
+              maxlength="4"
+              class="cvv-input"
+              [disabled]="loading"
+              autocomplete="cc-csc"
+              inputmode="numeric"
+            />
+          </div>
+        </div>
+
+        <!-- Error message -->
+        <div *ngIf="error" class="w-full flex justify-center">
+          <p-message severity="error" [text]="error" class="error-message" />
+        </div>
+
+        <!-- Botones -->
+        <div class="action-buttons">
+          <button
+            type="button"
+            *ngIf="cardRequestInfo.cancel_url"
+            (click)="onCancel()"
+            [disabled]="loading"
+            class="cancel-button"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            [disabled]="loading || !isFormValid()"
+            class="save-button"
+          >
+            <i *ngIf="loading" class="pi pi-spinner pi-spin mr-2"></i>
+            <i *ngIf="!loading" class="pi pi-credit-card mr-2"></i>
+            {{ loading ? 'Tokenizando...' : 'Tokenizar Tarjeta' }}
+          </button>
+        </div>
+      </form>
+
+      <!-- Footer -->
+      <div class="secure-footer">
+        <i class="pi pi-lock text-brand-orange"></i>
+        <span class="text-sm text-gray-500 ml-1">
+          Tus datos están protegidos con encriptación SSL
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

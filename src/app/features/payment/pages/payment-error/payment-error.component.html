@@ -1,0 +1,79 @@
+<div class="error-page">
+  <div class="error-container">
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-state">
+      <p-progressSpinner strokeWidth="4" />
+    </div>
+
+    <!-- Error Content -->
+    <div *ngIf="!loading" class="error-content">
+      <div class="error-icon">
+        <i class="pi pi-times"></i>
+      </div>
+
+      <h1 class="error-title">Pago no completado</h1>
+      <p class="error-subtitle">{{ errorMessage }}</p>
+
+      <div class="error-info">
+        <p class="text-sm text-gray-600">
+          Esto puede deberse a:
+        </p>
+        <ul class="error-reasons">
+          <li>Fondos insuficientes en la tarjeta</li>
+          <li>Tarjeta rechazada por el banco</li>
+          <li>Datos de tarjeta incorrectos</li>
+          <li>La autenticación 3D Secure falló</li>
+        </ul>
+      </div>
+
+      <div class="action-buttons">
+        <p-button
+          *ngIf="canRetry"
+          label="Intentar de nuevo"
+          icon="pi pi-refresh"
+          (onClick)="retry()"
+          severity="primary"
+          class="retry-button"
+        />
+
+        <p-button
+          *ngIf="cancelUrl"
+          label="Volver al sitio"
+          icon="pi pi-arrow-left"
+          (onClick)="goBack()"
+          severity="secondary"
+          [outlined]="true"
+          class="back-button"
+        />
+      </div>
+
+      <div class="help-text">
+        <p class="text-sm text-gray-500">
+          <i class="pi pi-info-circle mr-1"></i>
+          Si el problema persiste, contacta a tu banco
+        </p>
+      </div>
+
+      <!-- Legal Footer -->
+      <div class="legal-footer text-center mt-6">
+        <div class="legal-links">
+          <a href="https://gusacapital.com/politica-privacidad/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="legal-link">
+            <i class="pi pi-shield"></i>
+            <span>Aviso de privacidad</span>
+          </a>
+          <span class="legal-separator">|</span>
+          <a href="https://gusacapital.com/terminos-condiciones/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="legal-link">
+            <i class="pi pi-file-edit"></i>
+            <span>Términos y condiciones</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

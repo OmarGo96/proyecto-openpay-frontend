@@ -1,0 +1,70 @@
+<div class="success-page">
+  <div class="success-container">
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-state">
+      <p-progressSpinner strokeWidth="4" />
+    </div>
+
+    <!-- Success Content -->
+    <div *ngIf="!loading" class="success-content">
+      <div class="success-icon">
+        <i class="pi pi-check"></i>
+      </div>
+
+      <h1 class="success-title">¡Pago exitoso!</h1>
+      <p class="success-subtitle">Tu transacción se ha completado correctamente</p>
+
+      <div *ngIf="paymentData" class="payment-details">
+        <div class="detail-row">
+          <span class="detail-label">Monto pagado</span>
+          <span class="detail-value amount">{{ formatAmount() }}</span>
+        </div>
+
+        <div *ngIf="paymentData.charge?.authorization" class="detail-row">
+          <span class="detail-label">No. de autorización</span>
+          <span class="detail-value">{{ paymentData.charge?.authorization }}</span>
+        </div>
+
+        <div *ngIf="paymentData.charge?.card_brand" class="detail-row">
+          <span class="detail-label">Tarjeta</span>
+          <span class="detail-value">
+            {{ paymentData.charge?.card_brand | uppercase }} •••• {{ paymentData.charge?.card_last_four }}
+          </span>
+        </div>
+
+        <div *ngIf="paymentData.paid_at" class="detail-row">
+          <span class="detail-label">Fecha</span>
+          <span class="detail-value">{{ formatDate() }}</span>
+        </div>
+      </div>
+
+      <div class="success-footer">
+        <p class="text-sm text-gray-500">
+          <i class="pi pi-envelope mr-1"></i>
+          Recibirás un comprobante por correo electrónico
+        </p>
+      </div>
+
+      <!-- Legal Footer -->
+      <div class="legal-footer text-center mt-6">
+        <div class="legal-links">
+          <a href="https://gusacapital.com/politica-privacidad/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="legal-link">
+            <i class="pi pi-shield"></i>
+            <span>Aviso de privacidad</span>
+          </a>
+          <span class="legal-separator">|</span>
+          <a href="https://gusacapital.com/terminos-condiciones/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="legal-link">
+            <i class="pi pi-file-edit"></i>
+            <span>Términos y condiciones</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
